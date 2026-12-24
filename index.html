@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CraneQuote — Free Crane &amp; Machinery Rental Quotation Generator</title>
+<meta name="description" content="Build a professional crane or machinery rental quotation in seconds. Pick equipment, add mobilisation and operator charges, preview tax and profit, then print or save as PDF. Free, no signup, works offline. A free tool by Sarfarazahmad.">
+<meta name="author" content="Sarfarazahmad">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://sarfaraz-ahmad-sa.github.io/cranequote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CraneQuote">
+<meta property="og:url" content="https://sarfaraz-ahmad-sa.github.io/cranequote/">
+<meta property="og:title" content="CraneQuote — Free Crane &amp; Machinery Rental Quotation Generator">
+<meta property="og:description" content="Crane & machinery rental quotations in seconds. Equipment rates, mobilisation, operator, tax, margin — print or save as PDF. Free, no signup, offline.">
+<meta property="og:image" content="https://sarfaraz-ahmad-sa.github.io/cranequote/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CraneQuote — Free Crane &amp; Machinery Rental Quotation Generator">
+<meta name="twitter:description" content="Crane & machinery rental quotations in seconds. Free, no signup, works offline.">
+<meta name="twitter:image" content="https://sarfaraz-ahmad-sa.github.io/cranequote/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CraneQuote",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "description": "Free crane and machinery rental quotation generator with equipment rates, mobilisation, operator charges, tax, profit margin and print/PDF output.",
+  "url": "https://sarfaraz-ahmad-sa.github.io/cranequote/",
+  "codeRepository": "https://github.com/sarfaraz-ahmad-sa/cranequote",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Sarfarazahmad", "url": "https://github.com/sarfaraz-ahmad-sa" }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --faint:#94A3B8;
+  --line:#E2E8F0; --line-2:#CBD5E1; --inset:#F1F5F9;
+  --brand:#F59E0B; --brand-dark:#D97706; --brand-soft:#FFF7E6; --blue:#2563EB; --blue-dark:#1D4ED8; --blue-soft:#EAF2FF;
+  --green:#059669; --green-soft:#ECFDF5; --red:#DC2626; --red-soft:#FEF2F2; --amber:#D97706; --amber-soft:#FFFBEB;
+  --r:16px; --r-sm:11px; --sh:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.05);
+  --sh-lg:0 24px 60px -22px rgba(15,23,42,.34),0 10px 24px -14px rgba(15,23,42,.18);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{width:min(1280px,calc(100% - 32px));margin:0 auto}
+/* header */
+.topbar{position:sticky;top:0;z-index:30;background:#0F172A;color:#F8FAFC;border-bottom:1px solid #1E293B}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;letter-spacing:-.025em;font-size:19px;color:#fff}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.logo .mark svg{width:20px;height:20px;color:#111827}
+.logo em{font-style:normal;color:var(--brand)}
+.logo small{font-size:11px;font-weight:500;color:#94A3B8;letter-spacing:.01em;margin-left:2px}
+.nav .links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav .links a{padding:7px 11px;border-radius:9px;text-decoration:none;font-size:13.5px;font-weight:550;color:#CBD5E1}
+.nav .links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav .links a.gh{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);margin-left:6px;color:#fff}
+.nav .links a.gh:hover{background:rgba(255,255,255,.12)}
+@media(max-width:680px){.nav .links a:not(.gh){display:none}.logo small{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(245,158,11,.26),transparent 60%),linear-gradient(135deg,#0B1220 0%,#0F172A 55%,#111C33 100%);color:#F8FAFC;padding:58px 0 66px;text-align:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(closest-side at 50% 40%,#000 30%,transparent 100%)}
+.hero .wrap{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:#E2E8F0}
+.pill i{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.04em;font-weight:760;margin:18px auto 14px;max-width:920px}
+.hero h1 span{color:var(--brand)}
+.hero p.lede{font-size:clamp(15.5px,1.6vw,18px);color:#B8C4D9;max-width:720px;margin:0 auto}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:650;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,border-color .15s ease;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#111827;box-shadow:0 10px 24px -10px rgba(245,158,11,.75)}
+.btn.primary:hover{background:#FBBF24}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:var(--sh)}
+.btn.dark:hover{background:#1E293B}
+.btn.ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink);box-shadow:var(--sh)}
+.btn.ghost:hover{background:var(--inset)}
+.btn.hero-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff}
+.btn.hero-ghost:hover{background:rgba(255,255,255,.13)}
+.btn.small{padding:7px 11px;font-size:12.5px;font-weight:600;border-radius:9px}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.features{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:#94A3B8;font-size:12.5px;font-weight:500}
+.features span{display:inline-flex;align-items:center;gap:6px}
+.features svg{width:15px;height:15px;color:#34D399}
+/* generator */
+.generator{padding:36px 0 30px;display:grid;grid-template-columns:minmax(350px,480px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1080px){.generator{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.form-panel{padding:20px 18px 8px}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.panel-head h2{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:720}
+.panel-head .step{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:12px;font-weight:750;flex:0 0 auto}
+.panel-head .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.group{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:12px}
+.group:first-of-type{border-top:0;margin-top:0}
+.group h3{margin:0 0 12px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:750;display:flex;align-items:center;gap:7px}
+.group h3 svg{width:14px;height:14px;color:var(--brand-dark)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.grid .full{grid-column:1/-1}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.grid .full{grid-column:auto}}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field label small{font-weight:500;color:var(--faint);font-size:11px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field input[type=email],.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{resize:vertical;min-height:62px;line-height:1.45}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--line-2)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+/* equipment editor */
+.equipment-list{display:grid;gap:8px;margin-bottom:10px}
+.eq-row{display:grid;grid-template-columns:1fr 72px 84px 92px 28px;gap:6px;align-items:center}
+.eq-row.header{font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding:0 2px}
+.eq-row input,.eq-row select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:#fff;min-width:0;outline:none}
+.eq-row input:focus,.eq-row select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.eq-row .rm{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;font-size:16px;line-height:1}
+.eq-row .rm:hover{background:var(--red-soft);border-color:#FECACA;color:var(--red)}
+@media(max-width:460px){
+  .eq-row{grid-template-columns:minmax(0,1fr) 44px 64px 44px 26px;gap:4px}
+  .eq-row input{padding:7px 5px;font-size:12px}
+  .eq-row .rm{width:26px;height:28px}
+  .eq-row.header{font-size:8.8px;letter-spacing:.02em}
+}
+.eq-add{display:flex;gap:6px;flex-wrap:wrap}
+/* preview */
+.preview-panel{position:sticky;top:82px;min-width:0}
+@media(max-width:1080px){.preview-panel{position:static}}
+.preview-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.preview-toolbar .label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--ink-2)}
+.preview-toolbar .label i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.preview-toolbar .spacer{margin-left:auto}
+.preview-toolbar .btns{display:flex;gap:8px;flex-wrap:wrap}
+.paper-shell{overflow:auto;background:#E8ECF3;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:inset 0 1px 4px rgba(15,23,42,.05)}
+@media(max-width:620px){.paper-shell{padding:10px;border-radius:14px}}
+/* margin insight */
+.insight{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:760px){.insight{grid-template-columns:repeat(2,1fr)}}
+.insight .cell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--sh);min-width:0}
+.insight .cell small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700;margin-bottom:3px}
+.insight .cell strong{font-size:16px;font-weight:740;letter-spacing:-.02em;display:block;overflow-wrap:anywhere}
+.insight .cell.good strong{color:var(--green)}
+.insight .cell.warn strong{color:var(--red)}
+.insight .cell .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+/* ================= QUOTE PAPER ================= */
+.paper{position:relative;width:100%;max-width:794px;margin:0 auto;background:#fff;color:#0F172A;border-radius:3px;box-shadow:0 18px 50px -18px rgba(15,23,42,.42),0 4px 14px -6px rgba(15,23,42,.16);padding:42px 46px 30px;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.45;overflow:hidden}
+.paper:before{content:"";position:absolute;left:0;top:0;right:0;height:7px;background:linear-gradient(90deg,#F59E0B 0 33%,#FBBF24 33% 66%,#111827 66% 100%)}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+.p-brand{display:flex;gap:13px;align-items:flex-start;min-width:0}
+.p-logo{width:54px;height:54px;border-radius:14px;background:#0F172A;color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:780;letter-spacing:-.04em;flex:0 0 auto;box-shadow:0 8px 18px -8px rgba(15,23,42,.45)}
+.p-gymname{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.03em;font-weight:760;color:#0B1220;overflow-wrap:anywhere}
+.p-tagline{font-size:11.5px;color:#64748B;font-weight:550;margin-top:3px;overflow-wrap:anywhere}
+.p-contact{font-size:10.8px;color:#64748B;margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.p-contact .sep{color:#CBD5E1;margin:0 4px}
+.p-title{text-align:right;flex:0 0 auto}
+.p-title .kind{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#64748B;font-weight:750;margin-bottom:6px}
+.p-quote-no{font-size:15px;font-weight:760;color:#0F172A;letter-spacing:-.01em}
+.p-valid{font-size:10.5px;color:#64748B;margin-top:3px}
+.p-meta{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0;border:1px solid #E2E8F0;border-radius:11px;margin-bottom:18px;overflow:hidden}
+.p-meta div{padding:10px 12px;border-right:1px solid #E2E8F0;min-width:0}
+.p-meta div:last-child{border-right:0}
+.p-meta small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:3px}
+.p-meta strong{font-size:12px;font-weight:650;color:#0F172A;overflow-wrap:anywhere;display:block}
+.p-meta .sub{font-size:10.5px;color:#64748B;margin-top:2px}
+.p-parties{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-bottom:18px}
+.p-box{border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;min-width:0}
+.p-box h4{margin:0 0 6px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:750}
+.p-box .name{font-size:15px;font-weight:700;letter-spacing:-.015em;color:#0B1220;overflow-wrap:anywhere}
+.p-box .sub{font-size:11px;color:#64748B;margin-top:2px;overflow-wrap:anywhere}
+.p-box .rows{display:grid;gap:4px;margin-top:1px}
+.p-box .row{display:flex;justify-content:space-between;gap:12px;font-size:11.5px}
+.p-box .row span{color:#64748B}
+.p-box .row strong{color:#0F172A;font-weight:600;text-align:right;overflow-wrap:anywhere}
+table.p-items{width:100%;border-collapse:collapse;margin-bottom:12px}
+table.p-items th{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#64748B;font-weight:750;text-align:left;padding:0 0 7px;border-bottom:1.5px solid #0F172A}
+table.p-items th.r,table.p-items td.r{text-align:right;white-space:nowrap}
+table.p-items td{padding:8px 0;border-bottom:1px solid #E2E8F0;font-size:12px;vertical-align:top}
+table.p-items td.desc{font-weight:600;color:#1E293B;padding-right:12px;overflow-wrap:anywhere}
+table.p-items td.desc small{display:block;font-weight:450;color:#64748B;font-size:10.5px;margin-top:2px}
+table.p-items td.r{font-variant-numeric:tabular-nums;font-weight:550}
+.p-totals-wrap{display:flex;justify-content:space-between;gap:22px;align-items:flex-start;margin-bottom:14px}
+.p-terms-box{flex:1 1 auto;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px}
+.p-terms-box small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:3px}
+.p-terms-box p{margin:0;font-size:10.8px;color:#475569;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.p-totals{flex:0 0 252px;max-width:100%}
+.p-trow{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:12px}
+.p-trow span{color:#64748B}
+.p-trow strong{font-weight:600;font-variant-numeric:tabular-nums;color:#0F172A;white-space:nowrap}
+.p-trow.discount strong{color:#059669}
+.p-trow.grand{margin-top:6px;padding:9px 11px;border-radius:9px;background:#0F172A;color:#fff;align-items:center}
+.p-trow.grand span{color:#CBD5E1;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.p-trow.grand strong{color:#FBBF24;font-size:17px;font-weight:760;letter-spacing:-.02em}
+.p-note-line{font-size:10.5px;color:#64748B;margin-top:4px;text-align:right}
+.p-bottom{display:flex;justify-content:space-between;gap:26px;align-items:flex-end;margin-top:14px;padding-top:10px}
+.p-notes{flex:1 1 auto;min-width:0}
+.p-notes small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:3px}
+.p-notes p{margin:0;font-size:11px;color:#475569;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.p-sign{flex:0 0 170px;text-align:center}
+.p-sign .line{height:1px;background:#94A3B8;margin:0 0 6px}
+.p-sign span{font-size:10px;color:#64748B;font-weight:550}
+.p-terms{margin-top:16px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:10px;color:#64748B;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.p-terms strong{color:#475569;font-weight:700}
+.p-footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:16px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:9.5px;color:#94A3B8}
+.p-footer .credit strong{color:#64748B;font-weight:650}
+@media(max-width:720px){
+  .paper{padding:30px 22px 24px;font-size:12px}
+  .p-top{flex-direction:column}
+  .p-title{text-align:left}
+  .p-meta{grid-template-columns:1fr 1fr}
+  .p-meta div:nth-child(3){border-right:0}
+  .p-meta div:nth-child(2){border-right:1px solid #E2E8F0}
+  .p-meta div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid #E2E8F0}
+  .p-parties{grid-template-columns:1fr}
+  .p-totals-wrap{flex-direction:column-reverse}
+  .p-totals{flex:0 0 auto;width:100%}
+  .p-bottom{flex-direction:column;align-items:stretch}
+  .p-sign{flex:0 0 auto;width:170px;align-self:flex-end;margin-top:10px}
+  .p-footer{flex-direction:column;align-items:flex-start;gap:4px}
+}
+/* info sections */
+.info{padding:26px 0 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 26px}
+.kicker{font-size:11.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-dark);margin:0 0 8px}
+.sec-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.12;margin:0 0 10px;font-weight:740}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.steps3{grid-template-columns:1fr}}
+.stepcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.stepcard .num{width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:750;font-size:13px;margin-bottom:12px}
+.stepcard h3{margin:0 0 6px;font-size:15px;font-weight:680;letter-spacing:-.01em}
+.stepcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.tips{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.tips{grid-template-columns:1fr}}
+.tipbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);min-width:0}
+.tipbox h3{margin:0 0 10px;font-size:15px;font-weight:680}
+.tipbox ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tipbox li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.tipbox li svg{width:16px;height:16px;color:var(--green);flex:0 0 auto;margin-top:2px}
+.tipbox p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.tipbox .btn{margin-top:4px;white-space:normal;text-align:center;line-height:1.35;max-width:100%}
+.tipbox p,.tipbox li{overflow-wrap:anywhere}
+.stepcard{min-width:0}
+/* footer */
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--surface);padding:26px 0 34px;color:var(--muted);font-size:13px}
+footer .row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer .brandline{display:flex;align-items:center;gap:9px;color:var(--ink-2);font-weight:600}
+footer .brandline .mark{width:24px;height:24px;border-radius:7px;background:#0F172A;display:grid;place-items:center}
+footer .brandline .mark svg{width:14px;height:14px;color:var(--brand)}
+footer a{color:var(--ink-2);text-decoration:none;font-weight:550}
+footer a:hover{text-decoration:underline}
+footer .small{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+footer .small strong{color:var(--ink-2)}
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:550;box-shadow:var(--sh-lg);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* print */
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff !important}
+  body *{visibility:hidden !important}
+  #paper,#paper *{visibility:visible !important}
+  .paper{position:absolute;left:0;top:0;margin:0 !important;width:100% !important;max-width:none !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;font-size:12px}
+  .paper:before{display:none}
+  .topbar,.hero,.form-panel,.preview-toolbar,.insight,.info,footer,.toast,.paper-shell{display:block}
+  .topbar,.hero,.form-panel,.preview-toolbar,.insight,.info,footer,.toast{display:none !important}
+  .paper-shell{overflow:visible !important;background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+  .preview-panel{position:static !important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V9h8M9 9l8-5 3 3-5 3M9 13h5M9 17h5"/><path d="M18 14v7M16 16h4"/></svg>
+      </span>
+      <span>Crane<em>Quote</em></span>
+      <small>by Sarfarazahmad</small>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#generator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#tips">Tips</a>
+      <a class="gh" href="https://github.com/sarfaraz-ahmad-sa/cranequote" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill"><i></i> Free forever · No signup · Works offline</span>
+      <h1>Crane &amp; machinery rental quotes,<br><span>in under a minute.</span></h1>
+      <p class="lede">Choose the equipment, period and site conditions — CraneQuote adds mobilisation, operator and fuel adjustments, applies tax, shows your hidden margin, and produces a polished quotation you can print or send as PDF.</p>
+      <div class="cta">
+        <a class="btn primary" href="#generator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Build a quotation
+        </a>
+        <button class="btn hero-ghost" type="button" id="ctaPrint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          Print / Save PDF
+        </button>
+      </div>
+      <div class="features" aria-label="Features">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Equipment rate auto-fill</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Mobilisation &amp; operator charges</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Private profit margin view</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amount in words</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap generator" id="generator">
+    <!-- ================= FORM ================= -->
+    <div class="panel form-panel">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2>Quotation details</h2>
+        <div class="tools">
+          <button class="btn ghost small" type="button" id="sampleBtn">Load sample</button>
+          <button class="btn ghost small" type="button" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg> Your company</h3>
+        <div class="grid">
+          <div class="field full"><label for="coName">Company name</label><input type="text" id="coName" placeholder="e.g. SEEF Machinery Rentals" autocomplete="organization"></div>
+          <div class="field"><label for="coPhone">Phone</label><input type="text" id="coPhone" placeholder="+92 300 1234567" autocomplete="tel"></div>
+          <div class="field"><label for="coEmail">Email <small>optional</small></label><input type="email" id="coEmail" placeholder="sales@company.pk"></div>
+          <div class="field full"><label for="coAddress">Address</label><input type="text" id="coAddress" placeholder="Yard / office address"></div>
+          <div class="field"><label for="coReg">Reg No. / NTN <small>optional</small></label><input type="text" id="coReg" placeholder="NTN 1234567-8"></div>
+          <div class="field"><label for="coWebsite">Website <small>optional</small></label><input type="text" id="coWebsite" placeholder="www.company.pk"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 19.6 10.8 21 8.4 19.4 6 21z"/><path d="M9 8h6M9 12h4"/></svg> Quote</h3>
+        <div class="grid">
+          <div class="field"><label for="quoteNo">Quote number</label><input type="text" id="quoteNo" placeholder="CQ-2026-001"></div>
+          <div class="field"><label for="quoteDate">Quote date</label><input type="date" id="quoteDate"></div>
+          <div class="field"><label for="validUntil">Valid until</label><input type="date" id="validUntil"></div>
+          <div class="field"><label for="currency">Currency</label>
+            <select id="currency">
+              <option value="Rs">Rs — PKR</option>
+              <option value="$">$ — USD</option>
+              <option value="AED">AED — Dirham</option>
+              <option value="SAR">SAR — Riyal</option>
+              <option value="₹">₹ — INR</option>
+              <option value="£">£ — GBP</option>
+              <option value="€">€ — EUR</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Client</h3>
+        <div class="grid">
+          <div class="field full"><label for="clientName">Client / company name</label><input type="text" id="clientName" placeholder="Client name"></div>
+          <div class="field"><label for="clientContact">Contact person <small>optional</small></label><input type="text" id="clientContact" placeholder="Engr. name"></div>
+          <div class="field"><label for="clientPhone">Phone <small>optional</small></label><input type="text" id="clientPhone" placeholder="+92 300 7654321"></div>
+          <div class="field full"><label for="projectName">Project / site name</label><input type="text" id="projectName" placeholder="e.g. Tower crane lifting — Clifton Block 5"></div>
+          <div class="field full"><label for="siteAddress">Site address <small>optional</small></label><input type="text" id="siteAddress" placeholder="Site location"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V9h8M9 9l8-5 3 3-5 3M9 13h5M9 17h5"/></svg> Equipment &amp; rates</h3>
+        <div class="equipment-list">
+          <div class="eq-row header"><span>Equipment / description</span><span>Qty</span><span>Rate / day</span><span>Days</span><span></span></div>
+          <div id="equipmentRows"></div>
+        </div>
+        <div class="eq-add">
+          <button class="btn ghost small" type="button" id="addRowBtn">+ Add equipment line</button>
+          <button class="btn ghost small" type="button" id="catalogBtn">Load sample equipment</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 12l3-3M6 12l3 3M18 12l-3-3M18 12l-3 3"/></svg> Charges, tax &amp; deposit</h3>
+        <div class="grid">
+          <div class="field"><label for="mobFee">Mobilisation / transport <small>one-time</small></label><input type="number" id="mobFee" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="operatorFee">Operator / crew charges</label><input type="number" id="operatorFee" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field full"><label for="otherLabel">Other charges description <small>optional</small></label><input type="text" id="otherLabel" placeholder="e.g. Night shift allowance / overtime / fuel escalation"></div>
+          <div class="field full"><label for="otherFee">Other charges amount</label><input type="number" id="otherFee" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="discount">Discount <small>deducted</small></label><input type="number" id="discount" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="taxRate">Tax / GST / WHT <small>%</small></label><input type="number" id="taxRate" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="taxLabel">Tax label</label>
+            <select id="taxLabel">
+              <option>Sales tax</option>
+              <option>GST</option>
+              <option>WHT</option>
+              <option>VAT</option>
+              <option>Tax</option>
+            </select>
+          </div>
+          <div class="field"><label for="advancePct">Advance required <small>%</small></label><input type="number" id="advancePct" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg> Terms &amp; internal costs</h3>
+        <div class="grid">
+          <div class="field"><label for="costPerDay">Internal cost / equipment-day <small>private</small></label><input type="number" id="costPerDay" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="showProfit">Show profit panel <small>local only</small></label>
+            <select id="showProfit"><option value="yes">Yes — on screen only</option><option value="no">No — hide cost insights</option></select>
+          </div>
+          <div class="field full"><label for="terms">Terms &amp; conditions <small>one per line</small></label><textarea id="terms" rows="3" placeholder="One term per line"></textarea></div>
+          <div class="field full"><label for="notes">Note to client <small>optional</small></label><textarea id="notes" rows="2" placeholder="e.g. Rates valid for 15 days. Payment via bank transfer."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PREVIEW ================= -->
+    <div class="preview-panel">
+      <div class="preview-toolbar">
+        <span class="label"><i></i> Live preview</span>
+        <div class="spacer"></div>
+        <div class="btns">
+          <button class="btn ghost small" type="button" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy summary
+          </button>
+          <button class="btn primary small" type="button" id="printBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="insight" id="insight" aria-label="Internal quotation insights (not printed)">
+        <div class="cell"><small>Total quoted</small><strong id="iTotal">—</strong><div class="sub">incl. tax</div></div>
+        <div class="cell good" id="iProfitCell"><small>Estimated profit</small><strong id="iProfit">—</strong><div class="sub" id="iMargin">margin —</div></div>
+        <div class="cell"><small>Advance needed</small><strong id="iAdvance">—</strong><div class="sub" id="iAdvanceSub">—</div></div>
+        <div class="cell"><small>Day rate total</small><strong id="iDayTotal">—</strong><div class="sub">equipment / day</div></div>
+      </div>
+      <div class="p-helper" style="font-size:11px;color:var(--muted);margin:-8px 2px 12px;display:none" id="profitHint"></div>
+
+      <div class="paper-shell">
+        <article class="paper" id="paper" aria-label="Rental quotation preview">
+          <div class="p-top">
+            <div class="p-brand">
+              <div class="p-logo" id="pLogo">SM</div>
+              <div>
+                <h2 class="p-gymname" id="pCoName">SEEF Machinery Rentals</h2>
+                <div class="p-tagline" id="pTagline">Crane &amp; heavy equipment rental</div>
+                <div class="p-contact" id="pContact"></div>
+              </div>
+            </div>
+            <div class="p-title">
+              <span class="kind">Rental Quotation</span>
+              <div class="p-quote-no" id="pQuoteNo">CQ-2026-001</div>
+              <div class="p-valid" id="pValid"></div>
+            </div>
+          </div>
+
+          <div class="p-meta">
+            <div><small>Prepared for</small><strong id="pClientName">—</strong><div class="sub" id="pClientSub"></div></div>
+            <div><small>Project / site</small><strong id="pProject">—</strong><div class="sub" id="pSite"></div></div>
+            <div><small>Quote date</small><strong id="pDate">—</strong><div class="sub" id="pValidity"></div></div>
+          </div>
+
+          <table class="p-items">
+            <thead><tr><th style="width:46%">Equipment / service</th><th class="r">Qty</th><th class="r">Rate / day</th><th class="r">Days</th><th class="r">Amount</th></tr></thead>
+            <tbody id="pItems"></tbody>
+          </table>
+
+          <div class="p-parties" style="margin-bottom:14px">
+            <div class="p-box">
+              <h4>Commercial terms</h4>
+              <div class="rows" id="pTermsRows"></div>
+            </div>
+            <div class="p-box">
+              <h4>Rental summary</h4>
+              <div class="rows" id="pSummaryRows"></div>
+            </div>
+          </div>
+
+          <div class="p-totals-wrap">
+            <div class="p-terms-box">
+              <small>Scope notes</small>
+              <p id="pScope">—</p>
+            </div>
+            <div class="p-totals">
+              <div class="p-trow"><span>Equipment total</span><strong id="pEqTotal">—</strong></div>
+              <div class="p-trow" id="pMobRow"><span>Mobilisation / transport</span><strong id="pMob">—</strong></div>
+              <div class="p-trow" id="pOpRow"><span>Operator / crew</span><strong id="pOp">—</strong></div>
+              <div class="p-trow" id="pOtherRow"><span id="pOtherLabel">Other charges</span><strong id="pOther">—</strong></div>
+              <div class="p-trow discount" id="pDiscRow"><span>Discount</span><strong id="pDisc">—</strong></div>
+              <div class="p-trow"><span>Subtotal</span><strong id="pSubtotal">—</strong></div>
+              <div class="p-trow" id="pTaxRow"><span id="pTaxLabel">Sales tax</span><strong id="pTax">—</strong></div>
+              <div class="p-trow grand"><span>Total quotation</span><strong id="pTotal">—</strong></div>
+              <div class="p-trow" id="pAdvRow"><span>Advance required</span><strong id="pAdvance">—</strong></div>
+              <div class="p-trow" id="pBalRow"><span>Balance on completion</span><strong id="pBalance">—</strong></div>
+            </div>
+          </div>
+
+          <div class="p-bottom">
+            <div class="p-notes" id="pNotesWrap">
+              <small>Note to client</small>
+              <p id="pNotes"></p>
+            </div>
+            <div class="p-sign">
+              <div class="line"></div>
+              <span>For <span id="pSignName">Company</span></span>
+            </div>
+          </div>
+
+          <div class="p-terms" id="pTerms"></div>
+
+          <div class="p-footer">
+            <span>Thank you for considering us for your project.</span>
+            <span class="credit">Generated with <strong>CraneQuote</strong> — free tool by <strong>Sarfarazahmad</strong></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="how">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2>From site enquiry to professional quote in three steps.</h2>
+    </div>
+    <div class="steps3">
+      <div class="stepcard">
+        <div class="num">1</div>
+        <h3>List equipment &amp; days</h3>
+        <p>Add each crane, boom lift or generator with quantity, daily rate and number of days. Or load the sample package and edit it — every line updates the quote live.</p>
+      </div>
+      <div class="stepcard">
+        <div class="num">2</div>
+        <h3>Add charges &amp; tax</h3>
+        <p>Mobilisation, operator/crew, fuel adjustments, discounts, sales tax or withholding, and the advance percentage you require. Totals and amount in words are calculated automatically.</p>
+      </div>
+      <div class="stepcard">
+        <div class="num">3</div>
+        <h3>Print, PDF or share</h3>
+        <p>Click <strong>Print / Save PDF</strong> to give the client a polished A4 quotation. Your internal cost and profit figures stay on your screen and are never printed.</p>
+      </div>
+    </div>
+
+    <div class="tips" id="tips">
+      <div class="tipbox">
+        <h3>Built for crane &amp; equipment rental businesses</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Multiple equipment lines with quantity, rate/day and days</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sample equipment catalog: 50T crane, 100T crane, 180T crane, boom lift, generator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Mobilisation, operator/crew, other charges, discount, tax/GST/WHT and advance %</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Private margin insight: add internal cost/day to see estimated profit &amp; margin live</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amount in words with Pakistani lakh/crore numbering, 7 currencies supported</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 100% client-side: client data never leaves your browser, works offline</li>
+        </ul>
+      </div>
+      <div class="tipbox">
+        <h3>Using it for your rental business?</h3>
+        <p>Keep it open on your laptop or phone at the site office. Every enquiry gets a consistent, branded quote — and you can duplicate one by changing the quote number and dates.</p>
+        <p><strong>Need more?</strong> A full machinery sales CRM with leads, pipeline, follow-ups, quotations and team performance is available as open source — <strong>SEEF Ops</strong>. Custom software for your rental company can be built too.</p>
+        <a class="btn dark" href="https://sarfaraz-ahmad-sa.github.io/seefops-crm/" target="_blank" rel="noopener">See SEEF Ops CRM — full machinery sales system ↗</a>
+        <p style="margin-top:12px;font-size:12px">Built by <a href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:none">Sarfarazahmad</a> · Need customisation? Get in touch on GitHub.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="brandline">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V9h8M9 9l8-5 3 3-5 3M9 13h5M9 17h5"/><path d="M18 14v7M16 16h4"/></svg></span>
+        CraneQuote — free crane &amp; machinery rental quotation generator
+      </div>
+      <div>
+        <a href="https://github.com/sarfaraz-ahmad-sa/cranequote" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener">Sarfarazahmad</a>
+      </div>
+    </div>
+    <div class="small">
+      <strong>© 2026 Sarfarazahmad.</strong> Free and open source under the MIT licence. Created as a free tool for crane, machinery and equipment rental businesses — no signup, no tracking, no data leaves your browser.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var TEXT_IDS = ['coName','coPhone','coEmail','coAddress','coReg','coWebsite','quoteNo','quoteDate','validUntil','currency','clientName','clientContact','clientPhone','projectName','siteAddress','mobFee','operatorFee','otherLabel','otherFee','discount','taxRate','taxLabel','advancePct','costPerDay','showProfit','terms','notes'];
+
+  var CATALOG = [
+    { desc: 'SANY STC500 — 50 Ton Mobile Crane (with operator)', unitPrice: 45000 },
+    { desc: '50 Ton Mobile Crane — bare rental (fuel by client)', unitPrice: 28000 },
+    { desc: '100 Ton All-Terrain Crane with operator', unitPrice: 95000 },
+    { desc: '180 Ton Heavy Lift Crane with operator & counterweights', unitPrice: 185000 },
+    { desc: 'Tower Crane — monthly rental (per month rate as day rate)', unitPrice: 15000 },
+    { desc: 'Electric Boom Lift — 12 m working height', unitPrice: 12000 },
+    { desc: 'Diesel Generator 100 kVA (with fuel)', unitPrice: 9500 },
+    { desc: 'Hydra / Boom Truck 12 Ton', unitPrice: 8000 },
+    { desc: 'Forklift 3 Ton (with operator)', unitPrice: 6500 }
+  ];
+
+  var SAMPLE = {
+    coName: 'SEEF Machinery Rentals',
+    coPhone: '+92 300 1234567',
+    coEmail: 'sales@seefrentals.pk',
+    coAddress: 'Truck Stand Road, Sohrab Goth, Karachi',
+    coReg: 'NTN 1234567-8',
+    coWebsite: 'www.seefrentals.pk',
+    quoteNo: 'CQ-2026-001',
+    quoteDate: '2026-12-24',
+    validUntil: '2027-01-08',
+    currency: 'Rs',
+    clientName: 'Ahmed Contractors (Pvt) Ltd',
+    clientContact: 'Engr. Ahmed Raza',
+    clientPhone: '+92 300 7654321',
+    projectName: 'Commercial tower steel structure erection',
+    siteAddress: 'Plot 27, Clifton Block 5, Karachi',
+    mobFee: '35000',
+    operatorFee: '18000',
+    otherLabel: 'Night shift / overtime allowance',
+    otherFee: '12000',
+    discount: '10000',
+    taxRate: '15',
+    taxLabel: 'Sales tax',
+    advancePct: '30',
+    costPerDay: '22000',
+    showProfit: 'yes',
+    terms: 'Rates are exclusive of fuel and lubricants unless stated otherwise.\nMobilisation and demobilisation charges are payable both ways.\nWorking hours: 8 hours per day, 6 days per week. Overtime extra.\nPayment: 30% advance with confirmed order, balance on completion.\nEquipment remains the property of SEEF Machinery Rentals until fully paid.',
+    notes: 'Rates are valid for 15 days from the quotation date. Crane availability subject to prior booking. Underslung loads / working space to be confirmed before mobilisation.',
+    equipment: [
+      { desc: '50 Ton Mobile Crane with operator', qty: '2', rate: '45000', days: '15' },
+      { desc: 'Electric Boom Lift — 12 m working height', qty: '1', rate: '12000', days: '10' },
+      { desc: 'Diesel Generator 100 kVA (with fuel)', qty: '1', rate: '9500', days: '15' }
+    ]
+  };
+
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var CURRENCY_WORDS = { 'Rs': 'Rupees', '$': 'Dollars', 'AED': 'Dirhams', 'SAR': 'Riyals', '₹': 'Rupees', '£': 'Pounds', '€': 'Euros' };
+
+  function val(id) { var el = $(id); return el ? (el.value || '').trim() : ''; }
+  function numId(id) { var n = parseFloat(val(id)); return isFinite(n) && n > 0 ? n : 0; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function fmtDate(iso) {
+    if (!iso) { return ''; }
+    var p = iso.split('-');
+    if (p.length !== 3) { return iso; }
+    var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!m || !d || m < 1 || m > 12) { return iso; }
+    return d + ' ' + MONTHS[m - 1] + ' ' + p[0];
+  }
+  function money(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return val('currency') + ' ' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function initials(name) {
+    var clean = (name || '').trim();
+    if (!clean) { return 'CQ'; }
+    var w = clean.split(/\s+/).filter(Boolean);
+    if (w.length === 1) { return w[0].slice(0, 2).toUpperCase(); }
+    return (w[0][0] + w[1][0]).toUpperCase();
+  }
+  function numberToWords(value) {
+    var n = Math.floor(Math.abs(Number(value) || 0));
+    if (n === 0) { return 'Zero'; }
+    var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    function two(x) { return x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : ''); }
+    function three(x) { var h = Math.floor(x / 100), r = x % 100; return (h ? ones[h] + ' Hundred' + (r ? ' ' : '') : '') + (r ? two(r) : ''); }
+    var out = '';
+    var crore = Math.floor(n / 10000000); n %= 10000000;
+    var lakh = Math.floor(n / 100000); n %= 100000;
+    var thousand = Math.floor(n / 1000); n %= 1000;
+    if (crore) { out += three(crore) + ' Crore '; }
+    if (lakh) { out += three(lakh) + ' Lakh '; }
+    if (thousand) { out += three(thousand) + ' Thousand '; }
+    if (n) { out += three(n); }
+    return out.trim();
+  }
+  function wordsFor(n) {
+    var cur = CURRENCY_WORDS[val('currency')] || '';
+    var whole = Math.floor(Math.abs(Number(n) || 0));
+    var paisa = Math.round((Math.abs(Number(n) || 0) - whole) * 100);
+    var text = (cur ? cur + ' ' : '') + numberToWords(whole);
+    if (paisa) { text += ' and ' + numberToWords(paisa) + ' Paisa'; }
+    return text + ' Only';
+  }
+
+  /* ---------- equipment rows ---------- */
+  var eqWrap = $('equipmentRows');
+  function addEquipmentRow(data) {
+    data = data || { desc: '', qty: '1', rate: '', days: '1' };
+    var row = document.createElement('div');
+    row.className = 'eq-row';
+    row.innerHTML =
+      '<input type="text" class="eq-desc" list="equipList" placeholder="Equipment / service description" value="' + esc(data.desc) + '">' +
+      '<input type="number" class="eq-qty" min="0" step="1" inputmode="decimal" title="Quantity" value="' + esc(data.qty) + '">' +
+      '<input type="number" class="eq-rate" min="0" step="0.01" inputmode="decimal" title="Rate per day" value="' + esc(data.rate) + '">' +
+      '<input type="number" class="eq-days" min="0" step="0.5" inputmode="decimal" title="Days" value="' + esc(data.days) + '">' +
+      '<button type="button" class="rm" aria-label="Remove equipment line" title="Remove line">×</button>';
+    eqWrap.appendChild(row);
+    var inputs = row.querySelectorAll('input');
+    inputs.forEach(function (inp) {
+      inp.addEventListener('input', render);
+      inp.addEventListener('change', function () {
+        // auto-fill rate when a known catalogue description is chosen and rate is empty/zero
+        if (inp.classList.contains('eq-desc')) {
+          var match = CATALOG.find(function (c) { return c.desc === inp.value.trim(); });
+          if (match) {
+            var rateInput = row.querySelector('.eq-rate');
+            if (!rateInput.value || parseFloat(rateInput.value) === 0) { rateInput.value = match.unitPrice; }
+          }
+        }
+        render();
+      });
+    });
+    row.querySelector('.rm').addEventListener('click', function () {
+      if (eqWrap.children.length <= 1) {
+        row.querySelectorAll('input').forEach(function (i) { i.value = i.classList.contains('eq-qty') || i.classList.contains('eq-days') ? '1' : ''; });
+      } else { row.remove(); }
+      render();
+    });
+    return row;
+  }
+  function readEquipment() {
+    return Array.prototype.map.call(eqWrap.children, function (row) {
+      return {
+        desc: row.querySelector('.eq-desc').value.trim(),
+        qty: Math.max(0, parseFloat(row.querySelector('.eq-qty').value) || 0),
+        rate: Math.max(0, parseFloat(row.querySelector('.eq-rate').value) || 0),
+        days: Math.max(0, parseFloat(row.querySelector('.eq-days').value) || 0)
+      };
+    });
+  }
+
+  /* add catalog datalist once */
+  var dl = document.createElement('datalist');
+  dl.id = 'equipList';
+  CATALOG.forEach(function (c) { var o = document.createElement('option'); o.value = c.desc; dl.appendChild(o); });
+  document.body.appendChild(dl);
+
+  function totals() {
+    var eq = readEquipment();
+    var eqLines = eq.map(function (e) {
+      var amount = e.qty * e.rate * e.days;
+      if (!e.desc && amount <= 0) { return null; }
+      return { desc: e.desc || 'Equipment rental', qty: e.qty, rate: e.rate, days: e.days, amount: amount };
+    }).filter(Boolean);
+    var eqTotal = eqLines.reduce(function (s, e) { return s + e.amount; }, 0);
+    var mob = numId('mobFee'), op = numId('operatorFee'), other = numId('otherFee'), discount = numId('discount');
+    var gross = eqTotal + mob + op + other;
+    discount = Math.min(discount, gross);
+    var subtotal = Math.max(0, gross - discount);
+    var taxRate = Math.max(0, parseFloat(val('taxRate')) || 0);
+    var tax = subtotal * taxRate / 100;
+    var total = subtotal + tax;
+    var advPct = Math.min(100, Math.max(0, parseFloat(val('advancePct')) || 0));
+    var advance = total * advPct / 100;
+    var balance = total - advance;
+    var dayTotal = eq.reduce(function (s, e) { return s + e.qty * e.rate; }, 0);
+    var totalDays = eq.reduce(function (s, e) { return s + e.days; }, 0);
+    var costPerDay = numId('costPerDay');
+    var internalCost = eq.reduce(function (s, e) { return s + e.qty * costPerDay * e.days; }, 0);
+    var profit = subtotal - internalCost; // pre-tax profit on quote value
+    var margin = subtotal > 0 ? (profit / subtotal) * 100 : 0;
+    return { eqLines: eqLines, eqTotal: eqTotal, mob: mob, op: op, other: other, discount: discount, subtotal: subtotal, taxRate: taxRate, tax: tax, total: total, advPct: advPct, advance: advance, balance: balance, dayTotal: dayTotal, totalDays: totalDays, internalCost: internalCost, profit: profit, margin: margin, hasCost: costPerDay > 0 };
+  }
+
+  function render() {
+    var t = totals();
+    var coName = val('coName') || 'Your Company';
+    $('pLogo').textContent = initials(val('coName'));
+    $('pCoName').textContent = coName;
+    $('pTagline').textContent = 'Crane & heavy equipment rental';
+
+    var parts = [];
+    if (val('coPhone')) { parts.push('<span>' + esc(val('coPhone')) + '</span>'); }
+    if (val('coEmail')) { parts.push('<span>' + esc(val('coEmail')) + '</span>'); }
+    if (val('coWebsite')) { parts.push('<span>' + esc(val('coWebsite')) + '</span>'); }
+    var addr = [val('coAddress'), val('coReg') ? 'Reg: ' + val('coReg') : ''].filter(Boolean).map(esc).join(' · ');
+    if (addr) { parts.push('<span>' + addr + '</span>'); }
+    $('pContact').innerHTML = parts.join('<span class="sep">•</span>');
+
+    $('pQuoteNo').textContent = val('quoteNo') || '—';
+    $('pValid').textContent = val('validUntil') ? 'Valid until ' + fmtDate(val('validUntil')) : '';
+    $('pClientName').textContent = val('clientName') || 'Client name';
+    var csub = [val('clientContact'), val('clientPhone')].filter(Boolean).join(' · ');
+    $('pClientSub').textContent = csub;
+    $('pClientSub').style.display = csub ? '' : 'none';
+    $('pProject').textContent = val('projectName') || '—';
+    $('pSite').textContent = val('siteAddress') || '';
+    $('pSite').style.display = val('siteAddress') ? '' : 'none';
+    $('pDate').textContent = fmtDate(val('quoteDate')) || '—';
+    $('pValidity').textContent = val('validUntil') ? 'Valid until ' + fmtDate(val('validUntil')) : '';
+    $('pSignName').textContent = coName;
+
+    /* items rows */
+    $('pItems').innerHTML = t.eqLines.map(function (e) {
+      return '<tr><td class="desc">' + esc(e.desc) + '</td><td class="r">' + esc(String(e.qty)) + '</td><td class="r">' + money(e.rate) + '</td><td class="r">' + esc(String(e.days)) + '</td><td class="r">' + money(e.amount) + '</td></tr>';
+    }).join('') || '<tr><td class="desc" style="color:#94A3B8">No equipment added yet</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>';
+
+    /* commercial terms rows */
+    var termRows = [];
+    function addRow(label, value) { if (value) { termRows.push('<div class="row"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>'); } }
+    addRow('Quote date', fmtDate(val('quoteDate')));
+    addRow('Valid until', fmtDate(val('validUntil')));
+    addRow('Currency', val('currency') || 'Rs');
+    if (t.taxRate > 0) { addRow(val('taxLabel') || 'Tax', t.taxRate + '%'); }
+    if (t.advPct > 0) { addRow('Advance', t.advPct + '%'); }
+    if (t.totalDays > 0) { addRow('Total equipment-days', String(t.totalDays)); }
+    $('pTermsRows').innerHTML = termRows.join('') || '<div class="row"><span>Terms</span><strong>As agreed</strong></div>';
+
+    /* rental summary rows */
+    var sumRows = [];
+    sumRows.push('<div class="row"><span>Equipment lines</span><strong>' + t.eqLines.length + '</strong></div>');
+    sumRows.push('<div class="row"><span>Equipment total</span><strong>' + money(t.eqTotal) + '</strong></div>');
+    sumRows.push('<div class="row"><span>Day-rate total</span><strong>' + money(t.dayTotal) + '</strong></div>');
+    sumRows.push('<div class="row"><span>Quoted total</span><strong>' + money(t.total) + '</strong></div>');
+    if (t.advPct > 0) { sumRows.push('<div class="row"><span>Advance due</span><strong>' + money(t.advance) + '</strong></div>'); }
+    $('pSummaryRows').innerHTML = sumRows.join('');
+
+    /* totals */
+    $('pEqTotal').textContent = money(t.eqTotal);
+    $('pMobRow').style.display = t.mob > 0 ? '' : 'none';
+    $('pMob').textContent = money(t.mob);
+    $('pOpRow').style.display = t.op > 0 ? '' : 'none';
+    $('pOp').textContent = money(t.op);
+    $('pOtherRow').style.display = t.other > 0 ? '' : 'none';
+    $('pOtherLabel').textContent = val('otherLabel') || 'Other charges';
+    $('pOther').textContent = money(t.other);
+    $('pDiscRow').style.display = t.discount > 0 ? '' : 'none';
+    $('pDisc').textContent = '− ' + money(t.discount);
+    $('pSubtotal').textContent = money(t.subtotal);
+    $('pTaxRow').style.display = t.tax > 0 ? '' : 'none';
+    $('pTaxLabel').textContent = (val('taxLabel') || 'Tax') + ' (' + t.taxRate + '%)';
+    $('pTax').textContent = money(t.tax);
+    $('pTotal').textContent = money(t.total);
+    $('pAdvRow').style.display = t.advPct > 0 ? '' : 'none';
+    $('pAdvance').textContent = money(t.advance);
+    $('pBalRow').style.display = t.advPct > 0 ? '' : 'none';
+    $('pBalance').textContent = money(t.balance);
+
+    /* scope/terms */
+    $('pScope').textContent = 'Total quoted: ' + wordsFor(t.total) + (val('notes') ? '\n' + val('notes') : '');
+    $('pTerms').style.display = val('terms') ? '' : 'none';
+    $('pTerms').innerHTML = val('terms') ? '<strong>Terms &amp; conditions:</strong><br>' + esc(val('terms')) : '';
+
+    /* internal insights */
+    var show = val('showProfit') !== 'no';
+    var insight = $('insight');
+    insight.style.display = show ? '' : 'none';
+    if (show) {
+      $('iTotal').textContent = money(t.total);
+      $('iDayTotal').textContent = money(t.dayTotal);
+      var profitCell = $('iProfitCell');
+      if (t.hasCost) {
+        $('iProfit').textContent = (t.profit < 0 ? '− ' : '') + money(Math.abs(t.profit));
+        $('iMargin').textContent = 'margin ' + t.margin.toFixed(1) + '% · pre-tax';
+        profitCell.className = 'cell ' + (t.profit >= 0 ? 'good' : 'warn');
+      } else {
+        $('iProfit').textContent = '—';
+        $('iMargin').textContent = 'enter internal cost/day to see profit';
+        profitCell.className = 'cell';
+      }
+      $('iAdvance').textContent = money(t.advance);
+      $('iAdvanceSub').textContent = t.advPct.toFixed(0) + '% of ' + money(t.total) + (t.advPct > 0 ? ' · balance ' + money(t.balance) : '');
+    }
+  }
+
+  function setData(data) {
+    TEXT_IDS.forEach(function (id) {
+      var el = $(id);
+      if (!el) { return; }
+      if (Object.prototype.hasOwnProperty.call(data, id)) { el.value = data[id]; }
+    });
+    eqWrap.innerHTML = '';
+    var rows = data.equipment && data.equipment.length ? data.equipment : [{ desc: '', qty: '1', rate: '', days: '1' }];
+    rows.forEach(addEquipmentRow);
+    render();
+  }
+
+  function todayISO() {
+    var d = new Date(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function addDaysISO(iso, days) {
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) { return ''; }
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  TEXT_IDS.forEach(function (id) {
+    var el = $(id);
+    if (!el) { return; }
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  $('addRowBtn').addEventListener('click', function () { addEquipmentRow({ desc: '', qty: '1', rate: '', days: '1' }); render(); });
+  $('catalogBtn').addEventListener('click', function () {
+    eqWrap.innerHTML = '';
+    SAMPLE.equipment.forEach(function (e) { addEquipmentRow(e); });
+    render();
+    showToast('Sample equipment loaded');
+  });
+  $('sampleBtn').addEventListener('click', function () { setData(SAMPLE); showToast('Sample quotation loaded'); });
+  $('clearBtn').addEventListener('click', function () {
+    var blank = {};
+    TEXT_IDS.forEach(function (id) { blank[id] = ''; });
+    blank.currency = 'Rs';
+    blank.taxLabel = 'Sales tax';
+    blank.showProfit = 'yes';
+    blank.quoteNo = 'CQ-0001';
+    blank.quoteDate = todayISO();
+    blank.validUntil = addDaysISO(blank.quoteDate, 15);
+    blank.terms = 'Rates are subject to availability and confirmation.';
+    blank.equipment = [{ desc: '', qty: '1', rate: '', days: '1' }];
+    setData(blank);
+    showToast('Form cleared — ready for a new quotation');
+  });
+
+  function printQuote() { window.print(); }
+  $('printBtn').addEventListener('click', printQuote);
+  $('ctaPrint').addEventListener('click', printQuote);
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var tEl = $('toast');
+    tEl.textContent = msg;
+    tEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { tEl.classList.remove('show'); }, 2200);
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    var t = totals();
+    var lines = [
+      (val('coName') || 'Company') + ' — Rental Quotation ' + (val('quoteNo') || ''),
+      'Client: ' + (val('clientName') || '—'),
+      'Project: ' + (val('projectName') || '—'),
+      'Date: ' + (fmtDate(val('quoteDate')) || '—') + (val('validUntil') ? '  (valid until ' + fmtDate(val('validUntil')) + ')' : ''),
+      '',
+      'Equipment:'
+    ];
+    t.eqLines.forEach(function (e) { lines.push('- ' + e.desc + ' × ' + e.qty + ' @ ' + money(e.rate) + '/day × ' + e.days + ' days = ' + money(e.amount)); });
+    lines.push('', 'Equipment total: ' + money(t.eqTotal));
+    if (t.mob) { lines.push('Mobilisation: ' + money(t.mob)); }
+    if (t.op) { lines.push('Operator / crew: ' + money(t.op)); }
+    if (t.other) { lines.push((val('otherLabel') || 'Other charges') + ': ' + money(t.other)); }
+    if (t.discount) { lines.push('Discount: − ' + money(t.discount)); }
+    lines.push('Subtotal: ' + money(t.subtotal));
+    if (t.tax) { lines.push((val('taxLabel') || 'Tax') + ' ' + t.taxRate + '%: ' + money(t.tax)); }
+    lines.push('TOTAL QUOTATION: ' + money(t.total));
+    if (t.advPct) { lines.push('Advance ' + t.advPct + '%: ' + money(t.advance) + ' · Balance: ' + money(t.balance)); }
+    lines.push('Amount in words: ' + wordsFor(t.total));
+    lines.push('', val('notes') || '');
+    lines.push('— ' + (val('coName') || '') + ' · Generated with CraneQuote by Sarfarazahmad');
+    var text = lines.join('\n');
+    var done = function () { showToast('Quotation summary copied'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('Could not copy — please copy manually'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  setData(SAMPLE);
+})();
+</script>
+</body>
+</html>
